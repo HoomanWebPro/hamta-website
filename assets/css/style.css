@@ -27,8 +27,6 @@ h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}.h1s{font-size:clamp(34px,6v
 .top{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;font:24px Lalezar,Tahoma,sans-serif;text-decoration:none}
-.dots{position:relative;width:30px;height:24px}.dots i{position:absolute;width:16px;height:16px;border-radius:50%;mix-blend-mode:var(--blend)}
-.dots i:nth-child(1){background:var(--c);right:0;top:0}.dots i:nth-child(2){background:var(--m);right:9px;top:0}.dots i:nth-child(3){background:var(--y);right:4px;top:8px}
 nav{display:flex;align-items:center;gap:22px}nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
 nav li a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0;border-bottom:2px solid transparent}
 nav li a:hover,nav li a[aria-current]{color:var(--ink);border-bottom-color:var(--m)}
@@ -129,10 +127,6 @@ section:nth-of-type(4n+4)::before{right:auto;left:-60px;background:var(--k);opac
 .reg .y{bottom:4%;left:6%;top:auto;right:auto}
 .reg .k{bottom:4%;right:6%;top:auto;left:auto;background:radial-gradient(circle,var(--k) 38%,transparent 41%) 0 0/9px 9px;opacity:1;animation:k 1.6s cubic-bezier(.3,.7,.2,1) both}
 @keyframes k{from{transform:translate(70px,70px)}}
-/* لوگوی موقت چهار نقطه‌ای */
-.dots{width:28px;height:26px}.dots i{width:15px;height:15px}
-.dots i:nth-child(1){right:11px;top:0}.dots i:nth-child(2){right:0;top:0}.dots i:nth-child(3){right:11px;top:10px}
-.dots i:nth-child(4){background:var(--k);right:0;top:10px}
 /* کارت‌ها و دکمه‌ها: لبه‌های تیز با سایه رنگی سخت، شبیه چاپ افست */
 .svc,.work,blockquote,details{border:2px solid var(--k);border-radius:4px;box-shadow:5px 5px 0 var(--sc,var(--c));transition:transform .2s,box-shadow .2s}
 .svc:nth-child(4n+2),.work:nth-child(4n+2){--sc:var(--m)}.svc:nth-child(4n+3),.work:nth-child(4n+3){--sc:var(--y)}.svc:nth-child(4n+4),.work:nth-child(4n+4){--sc:var(--k)}
@@ -141,3 +135,14 @@ blockquote{border-right-width:2px;--sc:var(--m)}details{--sc:var(--y)}
 .btn{border-radius:4px;border-color:var(--k)}.btn.main{background:var(--k);box-shadow:4px 4px 0 var(--m)}.btn:hover{transform:translate(-2px,-2px)}
 .filters button{border:2px solid var(--k);border-radius:4px}.filters button[aria-pressed="true"]{background:var(--m);border-color:var(--k);color:#fff}
 .ba,.ph,.enamad,dialog{border-radius:4px}.ba{border:2px solid var(--k);box-shadow:6px 6px 0 var(--y)}
+
+/* ===== لوگوی همتا: multiply باعث می‌شود زمینه سفید JPG نامرئی شود ===== */
+.logo .mark{height:46px;width:auto;mix-blend-mode:multiply}.logo{font-size:28px}
+.foot .mark{display:block;height:84px;width:auto;mix-blend-mode:multiply;margin-bottom:6px}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+#di{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:4px}#di[hidden]{display:none}
+/* خط زمانی رزومه */
+.tl{list-style:none;margin:22px 0;padding:0;border-right:3px solid var(--k)}
+.tl li{position:relative;padding:0 20px 14px 0;color:var(--mute)}.tl li::before{content:"";position:absolute;right:-11px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--c);border:2px solid var(--k)}
+.tl li:nth-child(4n+2)::before{background:var(--m)}.tl li:nth-child(4n+3)::before{background:var(--y)}.tl li:nth-child(4n+4)::before{background:var(--k)}
+.tl b{display:block;font:20px Lalezar,sans-serif;color:var(--ink)}

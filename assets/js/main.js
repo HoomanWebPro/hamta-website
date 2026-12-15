@@ -23,6 +23,7 @@
   var dlg = $('#dlg');
   works.forEach(function (w) { w.addEventListener('click', function () {
     $('#dt').textContent = w.dataset.t; $('#dd').textContent = w.dataset.d;
+    var di = $('#di'); di.hidden = !w.dataset.img; if (w.dataset.img) { di.src = w.dataset.img; di.alt = w.dataset.t; } // تصویر بزرگ کار
     dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
   }); });
   $('#dc').addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
