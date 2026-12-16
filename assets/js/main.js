@@ -43,4 +43,31 @@
       }).catch(function () { m.textContent = 'ارسال نشد. لطفاً تماس بگیرید.'; });
     });
   }
+  /* ----- حرکت دایره‌های CMYK با ماوس (فقط دسکتاپ، سبک با rAF) ----- */
+  var reg = $('.reg'), rm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (reg && !rm && matchMedia('(hover:hover)').matches) {
+    var raf = 0;
+    document.addEventListener('pointermove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        reg.style.setProperty('--tx', ((e.clientX / innerWidth - .5) * -24) + 'px');
+        reg.style.setProperty('--ty', ((e.clientY / innerHeight - .5) * -24) + 'px');
+      });
+    }, { passive: true });
+  }
+  /* ----- ظاهر شدن آرام هنگام اسکرول: فقط برای المان‌های پایین‌تر از صفحه اول ----- */
+  if (!rm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target; el.classList.add('in'); io.unobserve(el);
+        el.addEventListener('transitionend', function () { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, { once: true }); // بعد از پایان، هاور عادی برمی‌گردد
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    $$('.svc,.work,blockquote,.steps li,details,.sv,.eq,.tl li,section h2').forEach(function (el, i) {
+      if (el.getBoundingClientRect().top < innerHeight) return;   // بالای صفحه بدون پرش نمایش داده شود
+      el.classList.add('rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el);
+    });
+  }
 })();

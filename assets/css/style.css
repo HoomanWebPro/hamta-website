@@ -146,3 +146,48 @@ blockquote{border-right-width:2px;--sc:var(--m)}details{--sc:var(--y)}
 .tl li{position:relative;padding:0 20px 14px 0;color:var(--mute)}.tl li::before{content:"";position:absolute;right:-11px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--c);border:2px solid var(--k)}
 .tl li:nth-child(4n+2)::before{background:var(--m)}.tl li:nth-child(4n+3)::before{background:var(--y)}.tl li:nth-child(4n+4)::before{background:var(--k)}
 .tl b{display:block;font:20px Lalezar,sans-serif;color:var(--ink)}
+
+/* ===== اصلاح سرریز افقی در موبایل =====
+   علت: لکه‌های تزئینی (section::before) با فاصله منفی از لبه صفحه بیرون می‌زدند و عرض صفحه را بیشتر از صفحه نمایش می‌کردند.
+   راه‌حل: بریدن هر چیزی که از عرض صفحه بیرون می‌زند (overflow-x:clip)، بدون ایجاد اسکرول داخلی */
+main,footer,section{overflow-x:clip}
+@supports not (overflow-x:clip){main,footer,section{overflow:hidden}}
+html,body{max-width:100%}
+body{overflow-wrap:break-word}                       /* شکستن کلمه‌های خیلی بلند */
+footer a,.foot p{overflow-wrap:anywhere}             /* لینک‌های بلند مثل آدرس اینستاگرام */
+.hg>*,.two>*,.foot>*{min-width:0}                    /* جلوگیری از بیرون‌زدن آیتم‌های گرید */
+img,svg,video{max-width:100%}
+.btn{max-width:100%}
+@media (max-width:860px){
+/* منوی بسته دیگر به بیرون از صفحه نمی‌رود (قبلاً translateX بود)؛ فقط محو می‌شود */
+nav{transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
+nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+}
+
+/* ===== نسخه ۳: گرافیک قوی‌تر (فقط CSS و transform؛ بدون تصویر و کتابخانه، پس سرعت پایین نمی‌آید) ===== */
+/* ورود تیتر و دکمه‌های صفحه اصلی با تأخیر پله‌ای */
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.hero h1{animation:up .8s both}.hero .lead{animation:up .8s .15s both}.hero .btns{animation:up .8s .3s both}
+/* دایره‌های CMYK شناور و واکنش‌گرا به حرکت ماوس (متغیرهای --tx و --ty را main.js می‌گذارد) */
+@keyframes fl{to{transform:translateY(-10px) rotate(3deg)}}
+.reg{translate:var(--tx,0) var(--ty,0);animation:fl 7s ease-in-out 1.8s infinite alternate;transition:translate .25s ease-out}
+/* نوشته شبح‌مانند CMYK پشت دایره‌ها */
+.hg{position:relative}.hg::before{content:"CMYK";position:absolute;inset-inline:0;bottom:-.15em;z-index:-1;direction:ltr;text-align:center;font:clamp(90px,22vw,250px)/1 Lalezar,sans-serif;color:transparent;-webkit-text-stroke:2px rgba(35,31,32,.10);pointer-events:none}
+/* نوار متحرک خدمات (مثل نوار رنگ ماشین چاپ) */
+.ticker{overflow:hidden;background:var(--k);color:#fff;padding:12px 0;transform:rotate(-1deg);width:calc(100% + 20px);margin:10px -10px 14px}
+.tk{display:flex;align-items:center;gap:22px;width:max-content;font:22px Lalezar,sans-serif;animation:tk 40s linear infinite}
+.tk i{width:14px;height:14px;border-radius:50%;flex:none}.d0{background:var(--c)}.d1{background:var(--m)}.d2{background:var(--y)}.d3{background:#fff}
+@keyframes tk{to{transform:translateX(50%)}}
+/* معادله چهار رنگ */
+.eq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;direction:ltr}
+.eq i{width:clamp(38px,10vw,72px);aspect-ratio:1;border-radius:50%;border:2px solid var(--k)}.eq b{font:clamp(22px,5vw,38px) Lalezar,sans-serif}
+.eq .c{background:var(--c)}.eq .m{background:var(--m)}.eq .y{background:var(--y)}.eq .k{background:var(--k)}
+.eq .all{background:conic-gradient(var(--c),var(--m),var(--y),var(--k),var(--c));box-shadow:5px 5px 0 var(--m)}
+/* افکت‌های هاور: پر شدن دکمه با زرد و نوار CMYK زیر کارت نمونه‌کار */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:var(--y);transform:translateY(101%);transition:transform .25s;z-index:-1}
+.btn:hover::before{transform:none}.btn:hover,.btn.main:hover{color:var(--k)}
+.work{position:relative}.work::after{content:"";position:absolute;right:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,var(--c) 25%,var(--m) 0 50%,var(--y) 0 75%,var(--k) 0);transition:width .35s}
+.work:hover::after,.work:focus-visible::after{width:100%}
+/* ظاهر شدن آرام المان‌ها هنگام اسکرول (فقط وقتی جاوااسکریپت فعال باشد) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
